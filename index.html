@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jelajahi 1.796 kejadian gempa berkekuatan M ≥ 4 di Indonesia dan sekitarnya selama 2024. Dashboard interaktif dari katalog USGS.">
+  <meta name="theme-color" content="#176b56">
+  <title>Seismo — Dashboard Gempa Indonesia 2024</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/chart.umd.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#dashboard">Lewati ke dashboard</a>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Seismo, beranda"><img src="favicon.svg" width="34" height="34" alt=""><span>seismo<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Navigasi utama"><a class="nav-active" href="#dashboard">Ringkasan</a><a href="#data">Data gempa</a><a href="#sumber">Tentang data <span aria-hidden="true">↗</span></a></nav>
+    <span class="course-tag">VISUALISASI DATA <b>2024</b></span>
+  </div></header>
+  <main id="dashboard">
+    <section class="hero">
+      <div><p class="eyebrow"><span class="status-dot"></span> EKSPLORASI DATA KEBUMIAN</p><h1>Gempa Indonesia<span class="title-year"> / 2024</span></h1><p class="intro">Membaca aktivitas seismik, memahami pola di balik angka.<br>Jelajahi gempa di Indonesia dan sekitarnya melalui data terbuka.</p></div>
+      <a class="button button-light" href="data/gempa_2024.csv" download><span aria-hidden="true">↓</span> Dataset asli <span class="file-tag">CSV</span></a>
+    </section>
+    <div class="scope"><span class="scope-icon" aria-hidden="true">◎</span><p><strong>Cakupan katalog:</strong> M ≥ 4,0 · 1 Jan–31 Des 2024 (UTC) · 11°LS–6°LU, 95°–141°BT. Termasuk perairan dan sebagian negara tetangga.</p><span class="snapshot">SNAPSHOT HISTORIS</span></div>
+    <section class="filterbar" aria-label="Filter dashboard">
+      <div class="filter-title"><span aria-hidden="true">☷</span><strong>Filter data</strong></div>
+      <label>Periode<select id="quarter" disabled><option value="all">Sepanjang 2024</option><option value="1">Triwulan I · Jan–Mar</option><option value="2">Triwulan II · Apr–Jun</option><option value="3">Triwulan III · Jul–Sep</option><option value="4">Triwulan IV · Okt–Des</option></select></label>
+      <label>Magnitudo minimum<select id="min-mag" disabled><option value="4">M ≥ 4,0</option><option value="5">M ≥ 5,0</option><option value="6">M ≥ 6,0</option></select></label>
+      <button class="reset" id="reset" disabled>↺ Reset filter</button>
+      <p id="filter-count" class="filter-count" role="status" aria-live="polite">Memuat dataset…</p>
+    </section>
+    <div class="error" id="error" role="alert" hidden></div>
+    <section class="stats" aria-label="Ringkasan statistik">
+      <article class="stat stat-primary"><div class="stat-label">Total kejadian <span aria-hidden="true">↗</span></div><p id="total" class="stat-number">—</p><p>gempa tercatat pada pilihan filter</p><span class="stat-decoration" aria-hidden="true">⌁</span></article>
+      <article class="stat"><div class="stat-label">Magnitudo terbesar <span class="stat-icon" aria-hidden="true">ϟ</span></div><p class="stat-number"><span id="max-mag">—</span><small>M</small></p><p>nilai maksimum dalam katalog terpilih</p></article>
+      <article class="stat"><div class="stat-label">Rata-rata kedalaman <span class="stat-icon" aria-hidden="true">↧</span></div><p class="stat-number"><span id="mean-depth">—</span><small>km</small></p><p>kedalaman hiposentrum gempa</p></article>
+      <article class="stat"><div class="stat-label">Proporsi gempa dangkal <span class="stat-icon" aria-hidden="true">◉</span></div><p class="stat-number"><span id="shallow">—</span><small>%</small></p><p>kejadian dengan kedalaman &lt;70 km</p></article>
+    </section>
+    <div class="section-heading"><h2>Aktivitas dalam perspektif</h2><span><i class="legend-dot"></i> Data mengikuti filter</span></div>
+    <section class="charts" aria-label="Visualisasi data gempa">
+      <article class="panel trend-panel"><div class="panel-heading"><div><span class="chart-kicker">01 / TREN WAKTU</span><h3>Frekuensi gempa bulanan</h3><p>Jumlah kejadian per bulan, berdasarkan waktu UTC.</p></div><span class="chart-badge">Line chart</span></div><div class="chart-frame trend-frame"><canvas id="trend-chart" role="img" aria-label="Grafik garis jumlah gempa bulanan" aria-describedby="trend-summary"></canvas></div><p id="trend-summary" class="chart-summary">Menyiapkan visualisasi…</p></article>
+      <article class="panel"><div class="panel-heading"><div><span class="chart-kicker">02 / DISTRIBUSI MAGNITUDO</span><h3>Seberapa besar gempanya?</h3><p>Perbandingan jumlah kejadian per kelompok magnitudo.</p></div><span class="chart-badge">Bar chart</span></div><div class="chart-frame"><canvas id="mag-chart" role="img" aria-label="Grafik batang kelompok magnitudo" aria-describedby="mag-summary"></canvas></div><p id="mag-summary" class="chart-summary">Menyiapkan visualisasi…</p></article>
+      <article class="panel"><div class="panel-heading"><div><span class="chart-kicker">03 / KOMPOSISI KEDALAMAN</span><h3>Di kedalaman berapa?</h3><p>Proporsi kejadian menurut kedalaman hiposentrum.</p></div><span class="chart-badge">Pie chart</span></div><div class="chart-frame"><canvas id="depth-chart" role="img" aria-label="Diagram pie komposisi kedalaman" aria-describedby="depth-summary"></canvas></div><p id="depth-summary" class="chart-summary">Menyiapkan visualisasi…</p></article>
+    </section>
+    <section id="data" class="panel data-panel"><div class="panel-heading"><div><span class="chart-kicker">LEBIH DEKAT DENGAN DATA</span><h2>Gempa dengan magnitudo terbesar</h2><p>Delapan kejadian teratas sesuai filter. Klik ID untuk membuka detail USGS.</p></div><button class="button button-light" id="export" disabled><span aria-hidden="true">↓</span> Ekspor hasil filter</button></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel kejadian gempa, geser untuk melihat seluruh kolom"><table><caption class="sr-only">Delapan gempa terbesar sesuai filter, diurutkan berdasarkan magnitudo menurun.</caption><thead><tr><th scope="col">WAKTU (UTC)</th><th scope="col">LOKASI</th><th scope="col">MAGNITUDO</th><th scope="col">KEDALAMAN</th><th scope="col">ID KEJADIAN</th></tr></thead><tbody id="events-body"><tr><td colspan="5">Memuat data…</td></tr></tbody></table></div>
+      <p class="table-footnote">Magnitudo memakai tipe katalog USGS (mis. mb, mww). Nilai ini bukan intensitas guncangan di permukaan.</p>
+    </section>
+    <section id="sumber" class="source-panel"><div><span class="chart-kicker">CATATAN DATA</span><h2>Data terbuka, konteks yang jelas.</h2><p>Dashboard ini menggunakan snapshot <a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener noreferrer">USGS Earthquake Catalog ↗</a>. Batas koordinat berupa persegi panjang, bukan batas administratif Indonesia. Katalog ini tidak mewakili seluruh gempa yang terjadi, dan tidak menampilkan data waktu nyata.</p><p>Pengelompokan kedalaman untuk analisis: dangkal &lt;70 km, menengah 70–300 km, dalam &gt;300 km. Magnitudo disajikan sesuai katalog tanpa konversi antar tipe.</p></div><a class="source-link" href="data/gempa_2024.json">Lihat dataset JSON <span aria-hidden="true">↗</span></a></section>
+    <footer><a class="brand footer-brand" href="#dashboard">seismo<span class="brand-dot">.</span></a><p>Proyek individu · Visualisasi Data · HTML, CSS, JavaScript & Chart.js</p><a href="#dashboard">Kembali ke atas ↑</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "gempa-indonesia-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dashboard visualisasi katalog gempa USGS 2024 dengan Chart.js",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "data": "node scripts/prepare-data.mjs",
+    "test": "node --test scripts/core.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
