@@ -2,12 +2,12 @@
 
 Dashboard satu halaman untuk tugas Visualisasi Data. Tujuannya membantu pembaca membandingkan frekuensi gempa antar kelompok magnitudo, mengamati tren bulanan, dan memahami komposisi kedalaman gempa.
 
-**Status:** aplikasi lokal selesai dan sudah diperiksa melalui Chrome desktop serta emulasi ukuran ponsel. Repository GitHub tersedia; deployment Vercel belum dilakukan.
+**Status:** aplikasi sudah dipublikasikan melalui GitHub dan Vercel. Dashboard produksi: **https://dashboard-gempa-indonesia-2024.vercel.app**. Tampilan lokal sudah diperiksa melalui Chrome desktop serta emulasi ukuran ponsel; pengujian smartphone fisik masih perlu dilakukan.
 
 | Output pengumpulan | Status |
 | --- | --- |
 | Repository GitHub | [Garkahfi/dashboard-gempa-indonesia-2024](https://github.com/Garkahfi/dashboard-gempa-indonesia-2024) |
-| Deployment Vercel | Belum di-deploy. Isi dengan URL produksi sesudah deployment berhasil. |
+| Deployment Vercel | [Buka dashboard publik](https://dashboard-gempa-indonesia-2024.vercel.app) |
 | Screenshot desktop | [screenshots/desktop.png](screenshots/desktop.png) |
 | Screenshot emulasi ponsel | [screenshots/mobile.png](screenshots/mobile.png) |
 
@@ -110,7 +110,7 @@ web-dashboard-gempa/
 
 ## Deployment GitHub dan Vercel
 
-Source code: **https://github.com/Garkahfi/dashboard-gempa-indonesia-2024**. URL deployment Vercel belum tersedia. Panduan berikut disertakan untuk reproduksi deployment.
+Source code: **https://github.com/Garkahfi/dashboard-gempa-indonesia-2024**. Deployment produksi: **https://dashboard-gempa-indonesia-2024.vercel.app**. Panduan berikut disertakan untuk reproduksi deployment.
 
 ### 1. Upload ke GitHub
 
@@ -157,7 +157,8 @@ Rujukan resmi untuk konfigurasi situs statis: https://vercel.com/docs/builds/con
 - Lima pengujian Node lulus: jumlah/ID snapshot dan agregasi bulanan, 15 kombinasi filter, batas kategori kedalaman/magnitudo, hasil kosong, serta ekspor CSV.
 - Melalui Chrome: data dimuat, tiga grafik tampil, filter periode dan magnitudo mengubah ringkasan serta grafik, dan reset mengembalikan seluruh kejadian.
 - Tata letak diperiksa pada desktop dan emulasi viewport ponsel lebar 390 piksel. Screenshot desktop menggunakan zoom browser 50% agar tiga grafik terlihat bersamaan. Screenshot ponsel menyertakan DevTools sebagai bukti ukuran viewport.
-- Pengujian smartphone fisik dan URL produksi belum dilakukan.
+- Deployment Vercel dilaporkan berhasil oleh status commit GitHub. URL produksi diperiksa tanpa autentikasi: halaman HTML, dataset JSON, dan library Chart.js memberikan HTTP 200. Dataset produksi identik dengan snapshot lokal dan berisi 1.796 kejadian.
+- Pengujian smartphone fisik belum dilakukan. Screenshot yang disertakan masih berasal dari pemeriksaan versi lokal.
 
 ## Pratinjau
 
